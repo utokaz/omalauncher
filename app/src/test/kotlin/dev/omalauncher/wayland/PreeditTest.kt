@@ -7,8 +7,7 @@ import java.nio.ByteBuffer
 import java.nio.ByteOrder
 
 class PreeditTest {
-    /** Takes events as foot's ime.c does: a done with another serial than its own commits is ignored, what's pending stays. */
-    private class Foot {
+    private class FootLikeClient {
         val wire = ArrayDeque<Event>()
         val preedit = Preedit(7) { wire += it }
         var shown: String? = null
@@ -54,7 +53,7 @@ class PreeditTest {
         }
     }
 
-    private val foot = Foot().apply { settle() }
+    private val foot = FootLikeClient().apply { settle() }
 
     private fun compose(text: String) {
         foot.preedit.show(text)

@@ -18,10 +18,7 @@ class TextInputManager(
     }
 }
 
-/**
- * foot reports the terminal's cursor cell as its text input's cursor rectangle, and draws there what the phone's keyboard
- * is still composing. Text the keyboard has committed goes as keys instead, see [Preedit].
- */
+/** foot reports the terminal's cursor cell as its text input's cursor rectangle. */
 class TextInput(
     client: Client,
     id: Int,
@@ -81,9 +78,8 @@ class TextInput(
 }
 
 /**
- * The composing text one text input shows. foot ignores a `done` whose serial isn't the number of commits it has made,
- * and it commits each time its cursor moves, so one can always cross ours on the way. Every commit is answered with
- * the current text, which makes up for the one lost. Committed text couldn't be repeated like that, hence the keys.
+ * Wayland terminal foot ignores a text-input-v3 `done` whose serial isn't its commit count, and keeps what was pending.
+ * It commits whenever its cursor moves, so each commit is answered with the whole state, an empty text included.
  */
 internal class Preedit(
     private val id: Int,
@@ -108,14 +104,13 @@ internal class Preedit(
         text = ""
     }
 
-    /** An empty text is sent too: a client may still hold one from a `done` it ignored. */
     private fun sendState() {
         send(Event(id, 2).string(text.ifEmpty { null }).int(-1).int(-1))
         send(Event(id, 5).uint(commits))
     }
 
     companion object {
-        /** libwayland drops a client sent a message over 4096 bytes. */
+        /** Wayland's C library disconnects a client sent a message over 4096 bytes. */
         const val MAX_CODE_POINTS = 256
     }
 }
