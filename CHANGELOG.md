@@ -4,6 +4,11 @@ The most important changes in each release. The Play Store notes for a release
 are in `fastlane/metadata/android/en-US/changelogs/<versionCode>.txt`.
 Dates are when the build was uploaded to Play.
 
+## Unreleased
+
+- Terminal tiles and foot windows show what the phone's keyboard is still composing, such as kana before a candidate is
+  picked, at the cursor (#308).
+
 ## 2.3.0 (versionCode 62) – 2026-12-25
 
 - Omalauncher can be the phone's assistant: hold the power button or swipe in from a corner, and the voice orb pops up
